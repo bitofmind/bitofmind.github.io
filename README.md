@@ -21,8 +21,12 @@ GitHub Pages provides a proper auto-renewing certificate for the custom domain.
 ## Going live
 
 1. In Loopia DNS, point `bitofmind.com` at GitHub Pages:
-   - `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
-     `185.199.111.153`
+   - **remove** the old `A` record `35.167.226.66` (the OurWay host)
+   - four `A` records for the apex:
+     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - optionally four `AAAA` records:
+     `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`,
+     `2606:50c0:8003::153`
    - `www` as `CNAME` to `bitofmind.github.io`
 2. Repo Settings → Pages → Custom domain → `bitofmind.com` → **Enforce HTTPS**
 3. Wait for the certificate to be issued (usually minutes).
