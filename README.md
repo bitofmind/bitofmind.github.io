@@ -1,0 +1,28 @@
+# bitofmind.com
+
+Static site for bitofmind.com, hosted on GitHub Pages.
+
+Migrated 2026-08-13 from the "OurWay" website builder (ourwayapp.com on AWS), which
+served the domain over plain HTTP only — its TLS certificate was issued for
+`ourwayapp.com`, so `https://bitofmind.com` failed hostname verification.
+GitHub Pages provides a proper auto-renewing certificate for the custom domain.
+
+## Contents
+
+- `index.html` — the page. Plain HTML/CSS, no Bootstrap or jQuery (the old builder
+  loaded both but used neither). Fonts: Michroma + Roboto via Google Fonts, matching
+  the original.
+- `bg.jpg` — background photograph, now self-hosted. It previously loaded from the
+  builder's S3 bucket, which would have disappeared with the old host.
+- `.nojekyll` — **required**. Without it GitHub Pages runs Jekyll, which silently
+  ignores dot-directories, and `/.well-known/` returns 404.
+- `.well-known/appspecific/` — where the Tesla Fleet API public key goes.
+
+## Going live
+
+1. In Loopia DNS, point `bitofmind.com` at GitHub Pages:
+   - `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+     `185.199.111.153`
+   - `www` as `CNAME` to `bitofmind.github.io`
+2. Repo Settings → Pages → Custom domain → `bitofmind.com` → **Enforce HTTPS**
+3. Wait for the certificate to be issued (usually minutes).
