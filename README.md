@@ -20,6 +20,13 @@ GitHub Pages provides a proper auto-renewing certificate for the custom domain.
 
 ## Going live
 
+⚠️ **Do not delete the `MX` records.** The zone carries Google Workspace mail
+(`ASPMX.L.GOOGLE.COM.` and friends). Changing `A`/`CNAME` records does not affect
+mail, but deleting the `MX` rows would silently break email for the domain.
+Leave the `NS` records (`ns1/ns2.loopia.se.`) alone as well.
+
+Loopia has a **"Återställ DNS-backup"** button — the safety net if anything goes wrong.
+
 1. In Loopia DNS, point `bitofmind.com` at GitHub Pages:
    - **remove** the old `A` record `35.167.226.66` (the OurWay host)
    - four `A` records for the apex:
