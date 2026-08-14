@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Authorization callback</title>
+<style>
+  :root { --ink:#1c1c1c; --muted:#666; --ok:#1a7f37; --bad:#b3261e; --line:#e3e3e3; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; padding:40px 20px; background:#fafafa; color:var(--ink);
+    font:400 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  main { max-width:720px; margin:0 auto; }
+  h1 { font-size:20px; font-weight:600; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 28px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  .label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .value {
+    font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px;
+    word-break:break-all; background:#f6f6f6; border:1px solid var(--line);
+    border-radius:6px; padding:12px; margin-bottom:12px;
+  }
+  button {
+    font:inherit; font-size:14px; padding:8px 16px; border-radius:6px;
+    border:1px solid var(--line); background:#fff; cursor:pointer;
+  }
+  button:hover { background:#f2f2f2; }
+  .status { font-size:14px; margin-left:10px; color:var(--ok); }
+  .none { color:var(--muted); }
+  .err { color:var(--bad); }
+  a { color:inherit; }
+  footer { margin-top:28px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Authorization callback</h1>
+  <p class="sub">Tesla redirected here after sign-in. Copy the code below.</p>
+  <div id="out"></div>
+  <footer><a href="/">← bitofmind.com</a></footer>
+</main>
+
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var out = document.getElementById('out');
+
+  function card(label, value, withCopy) {
+    var d = document.createElement('div');
+    d.className = 'card';
+    var l = document.createElement('div');
+    l.className = 'label';
+    l.textContent = label;
+    var v = document.createElement('div');
+    v.className = 'value';
+    v.textContent = value;
+    d.appendChild(l);
+    d.appendChild(v);
+    if (withCopy) {
+      var b = document.createElement('button');
+      b.textContent = 'Copy';
+      var s = document.createElement('span');
+      s.className = 'status';
+      b.addEventListener('click', function () {
+        navigator.clipboard.writeText(value).then(function () {
+          s.textContent = 'copied';
+          setTimeout(function () { s.textContent = ''; }, 2000);
+        });
+      });
+      d.appendChild(b);
+      d.appendChild(s);
+    }
+    out.appendChild(d);
+  }
+
+  var code = p.get('code');
+  var err = p.get('error');
+
+  if (code) {
+    card('Authorization code', code, true);
+    if (p.get('state')) card('State', p.get('state'), false);
+  } else if (err) {
+    var d = document.createElement('div');
+    d.className = 'card err';
+    d.textContent = 'Error: ' + err + (p.get('error_description') ? ' — ' + p.get('error_description') : '');
+    out.appendChild(d);
+  } else {
+    var n = document.createElement('div');
+    n.className = 'card none';
+    n.textContent = 'No authorization code in the URL. This page is the OAuth redirect target; it only shows something after a Tesla sign-in redirect.';
+    out.appendChild(n);
+  }
+})();
+</script>
+</body>
+</html>
